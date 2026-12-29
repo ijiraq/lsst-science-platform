@@ -6,7 +6,7 @@ live on shared ARC storage at `/arc/projects/LSST/`.
 
 In sciplat-lab sessions, prefer the RSP-style path **`/rubin/`**, which is a
 symlink to `/arc/projects/LSST`. Session code and docs should reference
-`/rubin/...`; Argo still publishes to the ARC path, and HTTPS fetch URLs keep
+`/rubin/...`; any ARC sync must target the ARC path, and HTTPS fetch URLs keep
 the `…/arc/file/projects/LSST/…` form.
 
 ## Image-baked package overlays (related)
@@ -74,13 +74,13 @@ To try a different map without rebuilding the image, set
 ## Local testing
 
 ```bash
-# Repo copy
-python science-containers/Dockerfiles/lsst-science-platform/src/populate_discovery.py \
-  --map science-containers/Dockerfiles/lsst-science-platform/arc-projects-LSST/cadc_dataset_map.yaml \
+# From the repository root
+python src/populate_discovery.py \
+  --map arc-projects-LSST/cadc_dataset_map.yaml \
   --dry-run
 
 # Deployed copy via the public HTTPS endpoint (no credentials)
-python science-containers/Dockerfiles/lsst-science-platform/src/populate_discovery.py \
+python src/populate_discovery.py \
   --map https://www.canfar.net/storage/arc/file/projects/LSST/cadc_dataset_map.yaml \
   --dry-run
 ```
